@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { site } from "../app/lib/site";
+import TopBar from "./TopBar";
 
 const blockColors = ["bg-[#FFC93C]", "bg-[#E63B2E] text-white", "bg-[#1F8A4C] text-white", "bg-[#F28C0F]", "bg-[#FFE3A1]"];
 
@@ -33,30 +34,11 @@ export default function Navbar() {
   const tel = `tel:${site.phone.replace(/\s/g, "")}`;
 
   return (
+    <>
     <header className="sticky top-0 z-50">
       {/* Info strip */}
-      <div
-        className={`overflow-hidden bg-[#E63B2E] text-white transition-[max-height] duration-300 ${
-          scrolled ? "max-h-0" : "max-h-10"
-        }`}
-      >
-        <div className="mx-auto flex h-10 max-w-6xl items-center justify-between px-4 text-sm font-semibold sm:px-6">
-          <p className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFC93C] opacity-80" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FFC93C]" />
-            </span>
-            {site.hours}
-          </p>
-          <div className="hidden items-center gap-5 sm:flex">
-            <span className="text-white/85">{site.address}</span>
-            <span className="h-4 w-px bg-white/40" aria-hidden="true" />
-            <a href={tel} className="font-bold text-[#FFC93C] hover:underline focus-visible:underline">
-              {site.phone}
-            </a>
-          </div>
-        </div>
-      </div>
+      <TopBar />
+     
 
       {/* Main bar */}
       <div
@@ -201,5 +183,28 @@ export default function Navbar() {
         </ul>
       </div>
     </header>
+     <div
+        className={`overflow-hidden bg-[#E63B2E] text-white transition-[max-height] duration-300 ${
+          scrolled ? "max-h-0" : "max-h-10"
+        }`}
+      >
+        <div className="mx-auto flex h-10 max-w-6xl items-center justify-between px-4 text-sm font-semibold sm:px-6">
+          <p className="flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFC93C] opacity-80" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FFC93C]" />
+            </span>
+            {site.hours}
+          </p>
+          <div className="hidden items-center gap-5 sm:flex">
+            <span className="text-white/85">{site.address}</span>
+            <span className="h-4 w-px bg-white/40" aria-hidden="true" />
+            <a href={tel} className="font-bold text-[#FFC93C] hover:underline focus-visible:underline">
+              {site.phone}
+            </a>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

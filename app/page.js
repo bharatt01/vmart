@@ -1,4 +1,5 @@
 import Hero from "../components/Hero";
+
 import Departments from "../components/Departments";
 import Offers from "../components/Offers";
 import DayAtStore from "../components/DayAtStore";
@@ -9,16 +10,18 @@ import PromiseStack from "../components/Promisestack";
 import SeasonalGuide from "../components/Seasonalguide";
 import FestivalBar from "../components/Festivalbar";
 import BasketCalculator from "../components/BaskterCalculator";
+import SocialMarquee from "../components/SocialMarquee";
 
 export default function Home() {
   return (
     <>
+
       <Hero />
       <FestivalBar />
       <Departments />
       <BasketCalculator />
       <Offers limit={4} />
-      <StoreReceipts />
+      {/* <StoreReceipts /> */}
       <SeasonalGuide />
       <PromiseStack />
       <DayAtStore />

@@ -147,70 +147,79 @@ export default function HeroBanner() {
       </div>
 
       {/* ------------------------- Store bar (overlaps banner) ------------------------- */}
-      <div id="stores" className="relative z-20 mx-auto -mt-16 max-w-6xl px-4 pb-10 sm:px-6">
-        <div className="rounded-3xl bg-white p-5 shadow-xl shadow-[#1B2152]/15 sm:p-6">
-          <div className="grid items-center gap-5 lg:grid-cols-[1fr_auto]">
-            <div>
-              <p className="text-sm font-bold">Choose your store</p>
-              <div
-                role="radiogroup"
-                aria-label="Choose your store"
-                className="-mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible"
-              >
-                {stores.map((s) => {
-                  const active = s.id === storeId;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setStoreId(s.id)}
-                      className={`min-h-11 shrink-0 rounded-full border-2 px-5 text-base font-bold transition ${focusDark} ${
-                        active
-                          ? "border-[#404898] bg-[#404898] text-white"
-                          : "border-[#D5D9EE] hover:border-[#404898]"
-                      }`}
-                    >
-                      {s.name}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mt-3 flex items-center gap-2 text-base font-semibold" aria-live="polite">
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    isOpen === null ? "bg-[#1B2152]/30" : isOpen ? "bg-[#12805C]" : "bg-[#CF3520]"
-                  }`}
-                  aria-hidden="true"
-                />
-                {isOpen === null
-                  ? `${store.name}, ${fmt(store.open)} to ${fmt(store.close)}`
-                  : isOpen
-                  ? `${store.name} is open, closes at ${fmt(store.close)}`
-                  : `${store.name} is closed, opens at ${fmt(store.open)}`}
-              </p>
-            </div>
+  {/* ------------------------- Store bar (overlaps banner) ------------------------- */}
+<div id="stores" className="relative z-20 mx-auto -mt-12 max-w-6xl px-4 pb-10 sm:-mt-16 sm:px-6">
+  <div className="rounded-3xl bg-white p-4 shadow-xl shadow-[#1B2152]/15 sm:p-6">
+    <div className="grid items-center gap-5 lg:grid-cols-[1fr_auto] lg:gap-8">
+      {/* Store picker + status */}
+      <div className="min-w-0">
+        <p className="text-sm font-bold">Choose your store</p>
 
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={`tel:+${store.phone}`}
-                className={`inline-flex min-h-12 items-center rounded-full border-2 border-[#404898] px-6 text-base font-bold text-[#404898] transition hover:bg-[#404898] hover:text-white ${focusDark}`}
+        <div
+          role="radiogroup"
+          aria-label="Choose your store"
+          className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+        >
+          {stores.map((s) => {
+            const active = s.id === storeId;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setStoreId(s.id)}
+                className={`min-h-11 rounded-full border-2 px-4 text-base font-bold transition sm:px-5 ${focusDark} ${
+                  active
+                    ? "border-[#404898] bg-[#404898] text-white"
+                    : "border-[#D5D9EE] hover:border-[#404898]"
+                }`}
               >
-                Call {store.name}
-              </a>
-              <a
-                href={directions}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex min-h-12 items-center rounded-full bg-[#F05038] px-6 text-base font-bold text-[#1B2152] transition hover:bg-[#e2432b] ${focusDark}`}
-              >
-                Directions to {store.name}
-              </a>
-            </div>
-          </div>
+                {s.name}
+              </button>
+            );
+          })}
         </div>
+
+        <p className="mt-3 flex items-start gap-2 text-sm font-semibold leading-snug sm:items-center sm:text-base" aria-live="polite">
+          <span
+            className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full sm:mt-0 ${
+              isOpen === null ? "bg-[#1B2152]/30" : isOpen ? "bg-[#12805C]" : "bg-[#CF3520]"
+            }`}
+            aria-hidden="true"
+          />
+          <span>
+            {isOpen === null
+              ? `${store.name}, ${fmt(store.open)} to ${fmt(store.close)}`
+              : isOpen
+              ? `${store.name} is open, closes at ${fmt(store.close)}`
+              : `${store.name} is closed, opens at ${fmt(store.open)}`}
+          </span>
+        </p>
       </div>
+
+      {/* Actions */}
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap lg:flex-nowrap">
+        <a
+          href={`tel:+${store.phone}`}
+          aria-label={`Call ${store.name}`}
+          className={`inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border-2 border-[#404898] px-4 text-base font-bold text-[#404898] transition hover:bg-[#404898] hover:text-white sm:px-6 ${focusDark}`}
+        >
+          Call<span className="hidden sm:inline">&nbsp;{store.name}</span>
+        </a>
+        <a
+          href={directions}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Directions to ${store.name}`}
+          className={`inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-[#F05038] px-4 text-base font-bold text-[#1B2152] transition hover:bg-[#e2432b] sm:px-6 ${focusDark}`}
+        >
+          Directions<span className="hidden sm:inline">&nbsp;to {store.name}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
       <a
         href={whatsapp}
