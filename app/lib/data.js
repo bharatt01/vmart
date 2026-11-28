@@ -13,16 +13,34 @@ export const departments = [
     big: true,
     stickers: ["tomato", "orange", "carrot"],
   },
-  { 
+  {
     image: "/atta.png",
-    name: "Atta, rice and dal", items: "Staples in 1 kg to 25 kg packs.", tone: "bg-brand-blue text-white", stickers: ["sack"] },
-  {image: "/dairy2.png",
-     name: "Dairy and eggs", items: "Milk, curd, paneer, butter, eggs.", tone: "bg-mist text-brand-ink", stickers: ["milk"] },
-  { 
+    name: "Atta, rice and dal",
+    items: "Staples in 1 kg to 25 kg packs.",
+    tone: "bg-brand-blue text-white",
+    stickers: ["sack"],
+  },
+  {
+    image: "/dairy2.png",
+    name: "Dairy and eggs",
+    items: "Milk, curd, paneer, butter, eggs.",
+    tone: "bg-mist text-brand-ink",
+    stickers: ["milk"],
+  },
+  {
     image: "/ghee2.png",
-    name: "Oil, ghee and masala", items: "Cooking oils, ghee, whole and ground spices.", tone: "bg-sun text-brand-navy", stickers: ["oil"] },
-  { image: "/snacks2.png",
-    name: "Snacks and drinks", items: "Biscuits, namkeen, juices, tea, coffee.", tone: "bg-brand-orange/15 text-brand-ink", stickers: ["cookie"] },
+    name: "Oil, ghee and masala",
+    items: "Cooking oils, ghee, whole and ground spices.",
+    tone: "bg-sun text-brand-navy",
+    stickers: ["oil"],
+  },
+  {
+    image: "/snacks2.png",
+    name: "Snacks and drinks",
+    items: "Biscuits, namkeen, juices, tea, coffee.",
+    tone: "bg-brand-orange/15 text-brand-ink",
+    stickers: ["cookie"],
+  },
   {
     image: "/household2.png",
     name: "Household and cleaning",
@@ -31,8 +49,43 @@ export const departments = [
     size: "md:col-span-2",
     stickers: ["bottle"],
   },
-  { image: "/frozen2.png",
-    name: "Packaged and frozen", items: "Ready-to-cook, noodles, sauces, frozen peas.", tone: "bg-brand-blue text-white", stickers: ["peas"] },
+  {
+    image: "/frozen2.png",
+    name: "Packaged and frozen",
+    items: "Ready-to-cook, noodles, sauces, frozen peas.",
+    tone: "bg-brand-blue text-white",
+    stickers: ["peas"],
+  },
+
+  /* ---------------- New categories ---------------- */
+  {
+    image: "/crockery.png",
+    name: "Crockery",
+    items: "Dinner sets, plates, bowls, cups, mugs and glasses.",
+    tone: "bg-mist text-brand-ink",
+    stickers: [],
+  },
+  {
+    image: "/utensils.png",
+    name: "Utensils",
+    items: "Pressure cookers, pans, tawas, containers, spoons and everyday kitchen tools.",
+    tone: "bg-sun text-brand-navy",
+    stickers: [],
+  },
+  {
+    image: "/stationery.png",
+    name: "Stationery",
+    items: "Notebooks, pens, pencils, files, art supplies and school essentials.",
+    tone: "bg-brand-navy text-white",
+    stickers: [],
+  },
+  {
+    image: "/games.png",
+    name: "Games and toys",
+    items: "Board games, puzzles, indoor games and toys for all ages.",
+    tone: "bg-brand-orange text-white",
+    stickers: [],
+  },
 ];
 
 export const offers = [

@@ -8,7 +8,24 @@ import { site } from "../app/lib/site";
 import TopBar from "./TopBar";
 
 const blockColors = ["bg-[#FFC93C]", "bg-[#E63B2E] text-white", "bg-[#1F8A4C] text-white", "bg-[#F28C0F]", "bg-[#FFE3A1]"];
-
+const socials = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/valuemart.fbd",
+    icon: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+      </>
+    ),
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61595647127562",
+    icon: <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />,
+  },
+];
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -93,8 +110,22 @@ export default function Navbar() {
                 <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
               </svg>
             </a>
+            {socials.map((s) => (
+  <a
+    key={s.label}
+    href={s.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${s.label} (opens in a new tab)`}
+    className="hidden h-11 w-11 place-items-center rounded-full border-2 border-brand-navy text-brand-navy transition hover:bg-brand-navy hover:text-[#FFC93C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E63B2E] lg:grid"
+  >
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {s.icon}
+    </svg>
+  </a>
+))}
 
-            <Link
+            {/* <Link
               href="/contact#visit"
               className="hidden items-center gap-2 rounded-full border-2 border-brand-navy bg-[#FFC93C] px-5 py-2.5 text-sm font-bold text-brand-navy shadow-[3px_4px_0_0_var(--color-brand-navy)] transition-all hover:-translate-y-0.5 hover:shadow-[4px_6px_0_0_var(--color-brand-navy)] active:translate-y-0 active:shadow-[1px_2px_0_0_var(--color-brand-navy)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63B2E] sm:inline-flex"
             >
@@ -103,7 +134,7 @@ export default function Navbar() {
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
               Find our store
-            </Link>
+            </Link> */}
 
             {/* Mobile toggle */}
             <button
@@ -179,6 +210,22 @@ export default function Navbar() {
             >
               Call {site.phone}
             </a>
+            <div className="flex justify-center gap-3 pt-1">
+  {socials.map((s) => (
+    <a
+      key={s.label}
+      href={s.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${s.label} (opens in a new tab)`}
+      className="grid h-12 w-12 place-items-center rounded-full border-2 border-brand-navy bg-white text-brand-navy shadow-[3px_3px_0_0_var(--color-brand-navy)] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {s.icon}
+      </svg>
+    </a>
+  ))}
+</div>
           </li>
         </ul>
       </div>

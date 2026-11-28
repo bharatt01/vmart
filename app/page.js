@@ -19,12 +19,12 @@ export default function Home() {
       <Hero />
       <FestivalBar />
       <Departments />
-      <BasketCalculator />
+      {/* <BasketCalculator /> */}
       <Offers limit={4} />
       {/* <StoreReceipts /> */}
       <SeasonalGuide />
       <PromiseStack />
-      <DayAtStore />
+      {/* <DayAtStore /> */}
       <WhyUs />
       <Visit />
     </>

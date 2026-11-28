@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">Explore</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">Explore Us</p>
           <ul className="mt-4 space-y-2.5">
             {site.nav.map((item) => (
               <li key={item.href}>

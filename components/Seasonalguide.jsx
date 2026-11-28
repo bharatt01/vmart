@@ -66,14 +66,14 @@ export default function SeasonalGuide() {
     <section className="bg-white text-[#1B2152]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.035em] sm:text-5xl">
-          What&rsquo;s fresh this month.
+        Fresh items.
         </h2>
         <p className="mt-3 max-w-md text-lg leading-relaxed">
           Fruit and vegetables taste best, and cost less, in their season. Pick a month.
         </p>
 
         {/* Month picker */}
-        <div
+        {/* <div
           role="radiogroup"
           aria-label="Choose a month"
           className="mt-8 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12"
@@ -104,10 +104,10 @@ export default function SeasonalGuide() {
               </button>
             );
           })}
-        </div>
+        </div> */}
 
         {/* Giant month name */}
-        <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-2" aria-live="polite">
+        {/* <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-2" aria-live="polite">
           <p
             className="font-display font-bold leading-[0.9] tracking-[-0.05em]"
             style={{ fontSize: "clamp(3.5rem, 13vw, 9rem)" }}
@@ -118,7 +118,7 @@ export default function SeasonalGuide() {
             {m.season}
             {selected === current && ", this month"}
           </p>
-        </div>
+        </div> */}
 
         {/* Produce panels */}
         <div className="mt-8 grid gap-5 md:grid-cols-2">

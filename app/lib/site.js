@@ -6,13 +6,13 @@ export const site = {
   whatsapp: "918447071001", // country code + number, no + or spaces
   address: "Faridabad, India",
   mapQuery: "Value Mart Faridabad, India", // what Google Maps should search for
-  open: 7, // opening hour, 24h clock
+  open: 8, // opening hour, 24h clock
   close: 22, // closing hour, 24h clock
-  hours: "Open daily, 7:00 am to 10:00 pm",
+  hours: "Open daily, 8:00 am to 10:00 pm",
   nav: [
     { label: "Home", href: "/" },
     { label: "Categories", href: "/categories" },
-    { label: "Offers", href: "/offers" },
+    // { label: "Offers", href: "/offers" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

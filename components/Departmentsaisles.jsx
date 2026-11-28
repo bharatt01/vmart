@@ -121,6 +121,54 @@ export const departments = [
     ],
     highlights: ["Bulk packs for bigger savings", "Everything for baby in one place", "Refills and value combos"],
   },
+    {
+    name: "Crockery",
+    short: "Crockery",
+    tagline: "Plates, cups and glasses for everyday meals and for when guests arrive.",
+    sections: [
+      { title: "Dinnerware", items: ["Dinner sets", "Plates", "Bowls", "Side plates", "Soup bowls", "Serving dishes"] },
+      { title: "Cups & mugs", items: ["Tea cups", "Coffee mugs", "Cup and saucer sets", "Kulhad", "Kids mugs"] },
+      { title: "Glassware", items: ["Water glasses", "Tumblers", "Jugs", "Juice glasses", "Bottles", "Wine glasses"] },
+      { title: "Serveware", items: ["Serving bowls", "Trays", "Casseroles", "Tea sets", "Snack sets"] },
+    ],
+    highlights: ["Single pieces and full sets", "Gift-ready sets for occasions", "Everyday and party ranges"],
+  },
+  {
+    name: "Utensils",
+    short: "Utensils",
+    tagline: "Cookware, storage and tools for a kitchen that works hard every day.",
+    sections: [
+      { title: "Cookware", items: ["Pressure cooker", "Kadhai", "Tawa", "Frying pan", "Saucepan", "Idli maker"] },
+      { title: "Storage & lunch", items: ["Containers", "Tiffin boxes", "Water bottles", "Lunch boxes", "Masala dabba"] },
+      { title: "Kitchen tools", items: ["Ladles", "Spatulas", "Peeler", "Grater", "Knives", "Chopping board", "Tongs"] },
+      { title: "Steel & copper", items: ["Steel plates", "Thali sets", "Katori", "Steel glasses", "Copper bottles"] },
+    ],
+    highlights: ["Steel, non-stick and cast iron", "Everyday tools in all sizes", "Useful gifts for new homes"],
+  },
+  {
+    name: "Stationery",
+    short: "Stationery",
+    tagline: "School, college and office essentials, from the first pencil to the last file.",
+    sections: [
+      { title: "Writing", items: ["Pens", "Pencils", "Markers", "Highlighters", "Erasers", "Sharpeners"] },
+      { title: "Paper & notebooks", items: ["Notebooks", "Registers", "Diaries", "Sticky notes", "Chart paper", "A4 paper"] },
+      { title: "Office & files", items: ["Files", "Folders", "Stapler", "Tape", "Glue", "Scissors", "Clips"] },
+      { title: "Art & craft", items: ["Colours", "Crayons", "Sketch pens", "Paints", "Brushes", "Clay"] },
+    ],
+    highlights: ["Back-to-school lists made easy", "Single items or full packs", "Art supplies for every age"],
+  },
+  {
+    name: "Games & Toys",
+    short: "Games & Toys",
+    tagline: "Indoor games, puzzles and toys for the kids, the family and the long holidays.",
+    sections: [
+      { title: "Board games", items: ["Ludo", "Carrom", "Chess", "Snakes and ladders", "Business games", "Playing cards"] },
+      { title: "Puzzles & learning", items: ["Jigsaws", "Building blocks", "Flash cards", "Rubik's cube", "Alphabet sets"] },
+      { title: "Toys", items: ["Cars", "Dolls", "Soft toys", "Action figures", "Kitchen sets"] },
+      { title: "Outdoor & sports", items: ["Cricket set", "Football", "Badminton set", "Skipping rope", "Frisbee"] },
+    ],
+    highlights: ["Gifts for every age", "Games the whole family can play", "Festival and birthday picks"],
+  },
 ];
 
 /* Panel colours, chosen so white text stays readable */
@@ -245,55 +293,56 @@ export default function DepartmentsAisles({ heading = true }) {
         )}
 
         {/* ------------ hanging aisle signs ------------ */}
-        <div className="-mx-4 shrink-0 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0">
-          <div
-            role="tablist"
-            aria-label="Store departments"
-            style={{ "--n": count }}
-            className="relative flex min-w-max gap-2 pt-5 lg:grid lg:min-w-0 lg:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]"
+     {/* ------------ aisle signs ------------ */}
+<div className="-mx-4 shrink-0 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0">
+  <div
+    role="tablist"
+    aria-label="Store departments"
+    className="relative flex min-w-max gap-2 pt-5 lg:grid lg:min-w-0 lg:grid-cols-6 lg:gap-2.5 lg:pt-0"
+  >
+    {/* the rail the signs hang from (phones only) */}
+    <div className="absolute inset-x-0 top-0 h-1.5 rounded-full bg-[#1B2152] lg:hidden" aria-hidden="true" />
+
+    {departments.map((d, i) => {
+      const isActive = i === active;
+      return (
+        <button
+          key={d.name}
+          ref={(el) => (refs.current[i] = el)}
+          type="button"
+          role="tab"
+          id={`aisle-tab-${i}`}
+          aria-selected={isActive}
+          aria-controls="aisle-panel"
+          tabIndex={isActive ? 0 : -1}
+          onClick={() => setActive(i)}
+          onKeyDown={(e) => onKeyDown(e, i)}
+          className="group relative w-32 shrink-0 text-left focus-visible:outline-none lg:w-auto"
+        >
+          {/* the two strings (phones only) */}
+          <span className="absolute -top-5 left-4 h-5 w-0.5 bg-[#1B2152]/50 lg:hidden" aria-hidden="true" />
+          <span className="absolute -top-5 right-4 h-5 w-0.5 bg-[#1B2152]/50 lg:hidden" aria-hidden="true" />
+
+          <span
+            className={`relative flex h-full min-h-[4.25rem] flex-col justify-between rounded-xl border-2 px-3 py-2.5 motion-safe:transition-all motion-safe:duration-300 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-[#1B2152] lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-2.5 lg:py-2 ${
+              isActive
+                ? "translate-y-0.5 border-[#1B2152] bg-[#1B2152] text-white shadow-lg"
+                : "border-[#1B2152]/15 bg-white text-[#1B2152] group-hover:-translate-y-0.5 group-hover:border-[#1B2152]/40"
+            }`}
           >
-            {/* the rail the signs hang from */}
-            <div className="absolute inset-x-0 top-0 h-1.5 rounded-full bg-[#1B2152]" aria-hidden="true" />
-
-            {departments.map((d, i) => {
-              const isActive = i === active;
-              return (
-                <button
-                  key={d.name}
-                  ref={(el) => (refs.current[i] = el)}
-                  type="button"
-                  role="tab"
-                  id={`aisle-tab-${i}`}
-                  aria-selected={isActive}
-                  aria-controls="aisle-panel"
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => setActive(i)}
-                  onKeyDown={(e) => onKeyDown(e, i)}
-                  className="group relative w-32 shrink-0 text-left focus-visible:outline-none lg:w-auto"
-                >
-                  {/* the two strings */}
-                  <span className="absolute -top-5 left-4 h-5 w-0.5 bg-[#1B2152]/50" aria-hidden="true" />
-                  <span className="absolute -top-5 right-4 h-5 w-0.5 bg-[#1B2152]/50" aria-hidden="true" />
-
-                  <span
-                    className={`relative flex h-full min-h-[4.25rem] flex-col justify-between rounded-xl border-2 px-3 py-2.5 motion-safe:transition-all motion-safe:duration-300 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-[#1B2152] ${
-                      isActive
-                        ? "translate-y-0.5 border-[#1B2152] bg-[#1B2152] text-white shadow-lg"
-                        : "border-[#1B2152]/15 bg-white text-[#1B2152] group-hover:-translate-y-0.5 group-hover:border-[#1B2152]/40"
-                    }`}
-                  >
-                    <span className={`text-sm font-bold ${isActive ? "text-[#F5826F]" : "text-[#CF3520]"}`}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="mt-1 font-display text-base font-bold leading-tight tracking-[-0.02em]">{d.short}</span>
-                    {isActive && <span className="absolute inset-x-3 bottom-0 h-1 rounded-t-full bg-[#F05038]" aria-hidden="true" />}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
+            <span className={`text-sm font-bold ${isActive ? "text-[#F5826F]" : "text-[#CF3520]"}`}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="mt-1 min-w-0 font-display text-base font-bold leading-tight tracking-[-0.02em] lg:mt-0 lg:text-[0.95rem]">
+              {d.short}
+            </span>
+            {isActive && <span className="absolute inset-x-3 bottom-0 h-1 rounded-t-full bg-[#F05038]" aria-hidden="true" />}
+          </span>
+        </button>
+      );
+    })}
+  </div>
+</div>
         {/* ------------ aisle panel (fills the rest of the screen) ------------ */}
         <div
           id="aisle-panel"

@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <>
       <PageHeader title="About Value Mart" />
-      <AboutSection />
+      {/* <AboutSection /> */}
       <section className="bg-mist">
         <div className="mx-auto max-w-4xl px-4 py-24 sm:px-6 md:py-32">
           {/* Replace with your real story: who started the store, when, and why. */}
