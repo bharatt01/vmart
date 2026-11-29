@@ -21,7 +21,7 @@ const promises = [
     chip: "bg-[#1B2152] text-white",
   },
   {
-    title: "Open every day, 7am to 10pm.",
+    title: "Open every day, 8am to 10pm.",
     body: "Stop by on your way to work or on your way home. Your weekly shop fits around your day.",
     card: "bg-white text-[#1B2152] ring-2 ring-inset ring-[#1B2152]/15",
     chip: "bg-[#F05038] text-[#1B2152]",

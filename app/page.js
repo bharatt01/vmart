@@ -11,6 +11,7 @@ import SeasonalGuide from "../components/Seasonalguide";
 import FestivalBar from "../components/Festivalbar";
 import BasketCalculator from "../components/BaskterCalculator";
 import SocialMarquee from "../components/SocialMarquee";
+import DepartmentsMosaic from "../components/DepartmentsMosaic";
 
 export default function Home() {
   return (
@@ -18,9 +19,10 @@ export default function Home() {
 
       <Hero />
       <FestivalBar />
-      <Departments />
+      <DepartmentsMosaic />
+      {/* <Departments /> */}
       {/* <BasketCalculator /> */}
-      <Offers limit={4} />
+      {/* <Offers limit={4} /> */}
       {/* <StoreReceipts /> */}
       <SeasonalGuide />
       <PromiseStack />

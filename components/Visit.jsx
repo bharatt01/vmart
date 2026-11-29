@@ -1,22 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Reveal } from "./Motion";
 
 /* Brand colours sampled from the logo
    red #F05038   blue #404898   ink #1B2152
 
-   "Visit us" page: four equal store cards, each with a live map,
-   address, timings and buttons, plus a short "before you visit" strip.
+   "Visit us" page: four equal store cards, each with a header (logo and sector),
+   a live map, address, timings and buttons.
 
    open / close are 24-hour numbers in India time, e.g. 7 = 7:00 am, 21.5 = 9:30 pm.
    The ids (main, store-2, store-3, store-4) are used by links from other pages,
-   so keep them as they are. */
+   so keep them as they are. Keep names in the form "Store Sector 82". */
 
 const stores = [
   {
     id: "main",
-    name: "Store Sector 82",
+    name: "Store Sector - 82",
     address: ["Tigaon Road, Opposite Puri, Paranayam Residency, Sector 82, Faridabad, Haryana 121007"],
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.747951659225!2d77.3543511!3d28.396679799999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdde511104559%3A0xe06b5e95034285c3!2sValue%20Mart!5e0!3m2!1sen!2sin!4v1795084361299!5m2!1sen!2sin",
@@ -27,7 +28,7 @@ const stores = [
   },
   {
     id: "store-2",
-    name: "Store Sector 77",
+    name: "Store Sector - 77",
     address: ["KLJ Society, Greater, Block A, Sector 77, Faridabad, Haryana 121006"],
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.7605593681237!2d77.3665924!3d28.366087800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdd3d0694e8e1%3A0xb6c35d28796b06ce!2sValue%20mart!5e0!3m2!1sen!2sin!4v1795093686906!5m2!1sen!2sin",
@@ -38,7 +39,7 @@ const stores = [
   },
   {
     id: "store-3",
-    name: "Store Sector 88",
+    name: "Store Sector - 88",
     address: ["Basement, RPS Central Mall, RPS City, Sector 88, Faridabad, Haryana 121014"],
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.1493803921467!2d77.35429239999999!3d28.4147491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdd7d4fc66999%3A0x677e72cc42466a83!2sValue%20Mart%20(RPS%20Central%20Mall)%2C%20RPS%20City!5e0!3m2!1sen!2sin!4v1795093962805!5m2!1sen!2sin",
@@ -49,7 +50,7 @@ const stores = [
   },
   {
     id: "store-4",
-    name: "Store Sector 70",
+    name: "Store Sector - 70",
     address: ["Shop No. 5, 6, 7, 8, Royal Heritage Society, Sector 70, Faridabad, Haryana 121004"],
     mapEmbed: "YOUR_STORE_4_EMBED_URL", // paste the Google Maps embed link here
     phone: "+91 8447071001",
@@ -57,12 +58,6 @@ const stores = [
     close: 22.5,
     mapQuery: "Value Mart Royal Heritage Sector 70 Faridabad",
   },
-];
-
-const tips = [
-  { title: "Parking", text: "Customer parking is available at most stores. Ask the team if you need help." },
-  { title: "Payments", text: "UPI, cards and cash accepted at every counter." },
-  { title: "Need a hand?", text: "Ask any team member and we will walk you to the shelf." },
 ];
 
 /* ---------------------------------- helpers ---------------------------------- */
@@ -198,21 +193,37 @@ function StoreMap({ s, index }) {
 }
 
 function StoreCard({ s, index }) {
+  const sector = s.name.replace(/^Store\s+/, "");
+
   return (
     <article
       id={s.id}
       className="group flex scroll-mt-8 flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-sm ring-1 ring-[#1B2152]/10 motion-safe:transition-all motion-safe:duration-300 hover:-translate-y-1.5 hover:shadow-xl"
     >
-      <StoreMap s={s} index={index} />
+      {/* header: logo + store name */}
+      <div className="relative bg-[#1B2152] px-6 pb-6 pt-6 text-white">
+        <span className="absolute right-0 top-6 h-2.5 w-14 bg-[#F05038]" aria-hidden="true" />
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-[#1B2152]">{s.name}</h3>
+        <span className="inline-flex rounded-xl bg-white px-3 py-1.5">
+          <Image src="/logo.png" alt="Value Mart" width={816} height={227} className="h-8 w-auto" />
+        </span>
+
+        <h3 className="mt-5 font-display leading-none tracking-[-0.035em]">
+          <span className="block text-base font-semibold text-white/70">Store</span>
+          <span className="mt-1 block text-5xl font-bold">{sector}</span>
+        </h3>
 
         <div className="mt-4">
           <StatusPill store={s} />
         </div>
+      </div>
 
-        <dl className="mt-5 space-y-4 text-[#1B2152]">
+      {/* map */}
+      <StoreMap s={s} index={index} />
+
+      {/* details */}
+      <div className="flex flex-1 flex-col p-6">
+        <dl className="space-y-4 text-[#1B2152]">
           <div className="flex gap-3">
             <Icon name="pin" className="mt-1 h-5 w-5 text-[#404898]" />
             <div>
@@ -254,7 +265,7 @@ function StoreCard({ s, index }) {
             href={mapsDir(s)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#1B2152] px-5 py-3 text-base font-bold text-white transition-colors hover:bg-[#404898] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B2152]"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#F05038] px-5 py-3 text-base font-bold text-[#1B2152] transition-colors hover:bg-[#1B2152] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B2152]"
           >
             Directions
             <Icon name="arrow" className="h-5 w-5" />
@@ -310,9 +321,6 @@ export default function VisitUs() {
           </div>
         </div>
       </section>
-
-      {/* ---------- before you visit ---------- */}
-  
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import PageHeader from ".././../components/PageHeader";
 import Departments from ".././../components/Departments";
 import DepartmentsAisles from "../../components/Departmentsaisles";
+import DepartmentsMosaic from "../../components/DepartmentsMosaic";
 
 export const metadata = { title: "Categories | Value Mart" };
 
@@ -11,6 +12,7 @@ export default function Page() {
         title="Categories"
         text="Everything we stock, grouped the way you shop."
       />
+      {/* <DepartmentsMosaic /> */}
       <DepartmentsAisles />
       <Departments heading={false} />
     </>

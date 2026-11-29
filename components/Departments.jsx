@@ -1,137 +1,114 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { departments } from "../app/lib/data";
 import { Reveal } from "./Motion";
 
 /* Brand colours sampled from the logo
    red #F05038   blue #404898   ink #1B2152
 
-   Photos are optional, one per department:
-   { name: "Vegetables", items: "Tomato, onion, leafy greens", image: "/departments/vegetables.webp" }
-   Without a photo, a solid brand-colour panel with the first letter is shown. */
+   Home page departments: coloured cards with the product image popping out of the top.
+   Uses name, items and image from departments in app/lib/data.js.
+   Works with any number of departments.
 
-const fills = ["bg-[#404898]", "bg-[#CF3520]", "bg-[#2E357F]", "bg-[#F05038]"];
+   Optional: pass href="/departments" to show a "See all departments" button. */
 
-function Arrow({ active }) {
+const fills = ["#404898", "#CF3520", "#2E357F", "#1B2152", "#F05038"];
+
+function Card({ d, i }) {
+  const fill = fills[i % fills.length];
+  const tilt = i % 2 ? "rotate-3" : "-rotate-3";
+
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className={`h-7 w-7 shrink-0 fill-none stroke-current stroke-[2.5] transition duration-300 sm:h-9 sm:w-9 ${
-        active ? "translate-x-0 text-[#F05038] opacity-100" : "-translate-x-2 opacity-0"
-      }`}
-      aria-hidden="true"
+    <article
+      tabIndex={0}
+      className="group relative mt-16 rounded-[1.75rem] px-5 pb-6 pt-28 text-white shadow-lg shadow-[#1B2152]/15 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B2152] sm:pt-32"
+      style={{ backgroundColor: fill }}
     >
-      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+      {/* soft circle behind the product */}
+      <span
+        className="absolute left-1/2 top-0 h-32 w-32 -translate-x-1/2 -translate-y-6 rounded-full bg-white/15 sm:h-36 sm:w-36"
+        aria-hidden="true"
+      />
+
+      {/* product image pops out of the card */}
+      <div
+        className={`absolute inset-x-3 -top-14 h-40 motion-safe:transition-transform motion-safe:duration-500 sm:h-44 group-hover:-translate-y-2 group-hover:scale-105 group-hover:${tilt}`}
+      >
+        {d.image ? (
+          <Image
+            src={d.image}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 22vw, 46vw"
+            className="object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,0.3)]"
+          />
+        ) : (
+          <span
+            className="grid h-full place-items-center font-display text-8xl font-bold text-white/40"
+            aria-hidden="true"
+          >
+            {d.name.charAt(0)}
+          </span>
+        )}
+      </div>
+
+      {/* name and items */}
+      <h3 className="font-display text-xl font-bold leading-tight tracking-[-0.02em] sm:text-2xl">{d.name}</h3>
+      <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-white/85 sm:text-base">{d.items}</p>
+
+      {/* yellow underline that grows on hover */}
+      <span
+        className="mt-4 block h-1 w-10 rounded-full bg-[#FFC93C] motion-safe:transition-all motion-safe:duration-300 group-hover:w-full"
+        aria-hidden="true"
+      />
+    </article>
   );
 }
 
-function Photo({ d, i, sizes }) {
-  return d.image ? (
-    <Image src={d.image}  loading="eager" alt="" fill sizes={sizes} className="object-cover" />
-  ) : (
-    <div className={`absolute inset-0 grid place-items-center ${fills[i % fills.length]}`} aria-hidden="true">
-      <span className="font-display text-[10rem] font-bold leading-none text-white/20">{d.name.charAt(0)}</span>
-    </div>
-  );
-}
-
-export default function DepartmentsDirectory({ heading = true }) {
-  const [active, setActive] = useState(0);
-
+export default function DepartmentsMosaic({ heading = true, href }) {
   return (
-    <section className="bg-[#1B2152] text-white">
+    <section className="bg-[#FFF8F3] text-[#1B2152]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         {heading && (
-          <Reveal className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-            <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.035em] sm:text-5xl">
-              Your whole weekly list, under one roof.
-            </h2>
-            <p className="max-w-xs text-lg leading-relaxed text-white/80 md:pb-1">
-              Pick a section to see what is on the shelves.
-            </p>
+          <Reveal className="mb-6 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-[#1B2152] px-4 py-1.5 text-sm font-bold text-white">
+                <span className="h-2 w-2 rounded-full bg-[#F05038]" aria-hidden="true" />
+                {departments.length} departments
+              </p>
+              <h2 className="mt-4 max-w-2xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+                Everything your home needs,{" "}
+                <span className="bg-[linear-gradient(transparent_62%,#FFC93C_62%)] px-1">under one roof.</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-col items-start gap-4 md:items-end">
+              <p className="max-w-xs text-lg leading-relaxed text-[#1B2152]/75 md:text-right">
+                From the daily sabzi to kitchenware and toys.
+              </p>
+              {href && (
+                <Link
+                  href={href}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F05038] px-6 text-base font-bold text-[#1B2152] transition-colors hover:bg-[#1B2152] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B2152]"
+                >
+                  See all departments
+                  <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              )}
+            </div>
           </Reveal>
         )}
 
-       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* ----------------------- Directory list ----------------------- */}
-      <ul className="border-t border-white/15 lg:col-span-6">
-            {departments.map((d, i) => {
-              const isActive = i === active;
-              return (
-                <li key={d.name} className="border-b border-white/15">
-                  <button
-                    type="button"
-                    aria-expanded={isActive}
-                    aria-controls={`dept-${i}`}
-                    onClick={() => setActive(i)}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    className="group flex min-h-[4.5rem] w-full items-center justify-between gap-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    <span
-                      className={`font-display text-3xl font-bold leading-none tracking-[-0.03em] transition-colors duration-300 sm:text-4xl lg:text-5xl ${
-                        isActive ? "text-white" : "text-white/50 group-hover:text-white/80"
-                      }`}
-                    >
-                      {d.name}
-                    </span>
-                    <Arrow active={isActive} />
-                  </button>
-
-                  {/* On small screens the photo and details open inside the list */}
-                  <div
-                    id={`dept-${i}`}
-                    className={`grid transition-[grid-template-rows] duration-300 lg:hidden ${
-                      isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-2xl">
-                       <Photo
-  d={d}
-  i={i}
-  sizes="(min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-/>
-                      </div>
-                      <p className="pb-5 text-lg leading-relaxed text-white/85">{d.items}</p>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* ----------------------- Photo panel (desktop) ----------------------- */}
-         {/* ----------------------- Photo panel (desktop) ----------------------- */}
-<div className="hidden lg:col-span-6 lg:block">
-  <div className="sticky top-24 aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#404898]">
-    {departments.map((d, i) => (
-      <div
-        key={d.name}
-        className={`absolute inset-0 motion-safe:transition-opacity motion-safe:duration-500 ${
-          i === active ? "opacity-100" : "opacity-0"
-        }`}
-        aria-hidden={i !== active}
-      >
-        {/* Smaller photo, inset inside the box */}
-        <div className="absolute inset-x-10 top-14 bottom-36 overflow-hidden rounded-2xl">
-          <Photo d={d} i={i} sizes="30vw" />
-        </div>
-
-        {/* Text sits below the photo on the blue background */}
-        <div className="absolute inset-x-10 bottom-0 pb-8">
-          <p className="font-display text-3xl font-bold leading-tight tracking-[-0.02em]">{d.name}</p>
-          <p className="mt-2 max-w-sm text-lg leading-relaxed text-white/90">{d.items}</p>
-        </div>
-      </div>
-    ))}
-    {/* Logo red tab: a small nod to the ribbon */}
-    <div className="absolute right-0 top-8 h-3 w-20 bg-[#F05038]" aria-hidden="true" />
-  </div>
-</div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 lg:grid-cols-4">
+          {departments.map((d, i) => (
+            <Reveal key={d.name} delay={(i % 4) * 80}>
+              <Card d={d} i={i} />
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
