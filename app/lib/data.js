@@ -73,7 +73,7 @@ export const departments = [
     stickers: [],
   },
   {
-    image: "/stationery.png",
+    image: "/stationary.png",
     name: "Stationery",
     items: "Notebooks, pens, pencils, files, art supplies and school essentials.",
     tone: "bg-brand-navy text-white",
