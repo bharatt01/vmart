@@ -17,7 +17,7 @@ import { Reveal } from "./Motion";
 const stores = [
   {
     id: "main",
-    name: "Store Sector - 82",
+    name: "Value Mart Sector - 82",
     address: ["Tigaon Road, Opposite Puri, Paranayam Residency, Sector 82, Faridabad, Haryana 121007"],
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.747951659225!2d77.3543511!3d28.396679799999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdde511104559%3A0xe06b5e95034285c3!2sValue%20Mart!5e0!3m2!1sen!2sin!4v1795084361299!5m2!1sen!2sin",
@@ -28,7 +28,7 @@ const stores = [
   },
   {
     id: "store-2",
-    name: "Store Sector - 77",
+    name: "Value Mart Sector - 77",
     address: ["KLJ Society, Greater, Block A, Sector 77, Faridabad, Haryana 121006"],
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.7605593681237!2d77.3665924!3d28.366087800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdd3d0694e8e1%3A0xb6c35d28796b06ce!2sValue%20mart!5e0!3m2!1sen!2sin!4v1795093686906!5m2!1sen!2sin",
@@ -39,7 +39,7 @@ const stores = [
   },
   {
     id: "store-3",
-    name: "Store Sector - 88",
+    name: "Value Mart Sector - 88",
     address: ["Basement, RPS Central Mall, RPS City, Sector 88, Faridabad, Haryana 121014"],
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.1493803921467!2d77.35429239999999!3d28.4147491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdd7d4fc66999%3A0x677e72cc42466a83!2sValue%20Mart%20(RPS%20Central%20Mall)%2C%20RPS%20City!5e0!3m2!1sen!2sin!4v1795093962805!5m2!1sen!2sin",
@@ -50,7 +50,7 @@ const stores = [
   },
   {
     id: "store-4",
-    name: "Store Sector - 70",
+    name: "Value Mart Sector - 70",
     address: ["Shop No. 5, 6, 7, 8, Royal Heritage Society, Sector 70, Faridabad, Haryana 121004"],
     mapEmbed: "YOUR_STORE_4_EMBED_URL", // paste the Google Maps embed link here
     phone: "+91 8447071001",
@@ -209,8 +209,8 @@ function StoreCard({ s, index }) {
         </span>
 
         <h3 className="mt-5 font-display leading-none tracking-[-0.035em]">
-          <span className="block text-base font-semibold text-white/70">Store</span>
-          <span className="mt-1 block text-5xl font-bold">{sector}</span>
+          {/* <span className="block text-base font-semibold text-white/70">Store</span> */}
+          <span className="mt-1 block text-4xl font-bold">{sector}</span>
         </h3>
 
         <div className="mt-4">

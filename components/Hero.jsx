@@ -14,10 +14,10 @@ const HERO_VIDEO = "/herovideo.mp4";
 /* The ids must match the ids on the Visit Us / Contact pages (main, store-2, store-3, store-4).
    open / close are 24h hours in IST (21.5 = 9:30 pm). */
 const stores = [
-  { id: "main",    name: "Store 1", area: "Sector 82", open: 8, close: 22,   phone: "918447071001" },
-  { id: "store-2", name: "Store 2", area: "Sector 77", open: 8, close: 22.5,   phone: "918447071001" },
-  { id: "store-3", name: "Store 3", area: "Sector 88", open: 8, close: 22, phone: "918447071001" },
-  { id: "store-4", name: "Store 4", area: "Sector 70", open: 8, close: 22.5, phone: "918447071001" },
+  { id: "main",    name: "Value Mart Sector 82", area: "Sector 82", open: 8, close: 22,   phone: "918447071001" },
+  { id: "store-2", name: "Value Mart Sector 77", area: "Sector 77", open: 8, close: 22.5,   phone: "918447071001" },
+  { id: "store-3", name: "Value Mart Sector 88", area: "Sector 88", open: 8, close: 22, phone: "918447071001" },
+  { id: "store-4", name: "Value Mart Sector 70", area: "Sector 70", open: 8, close: 22.5, phone: "918447071001" },
 ];
 
 function fmt(h) {

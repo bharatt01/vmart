@@ -8,180 +8,139 @@ import { Reveal } from "./Motion";
    red #F05038   blue #404898   ink #1B2152
 
    ONE-SCREEN LAYOUT
-   On desktop the whole component (heading, aisle signs and the open aisle) is sized to the
-   height of the browser window, so a visitor sees everything without scrolling.
-
+   On desktop the whole component is sized to the height of the browser window.
    If your site has a fixed header, set its height once, for example in globals.css:
      :root { --header-h: 4.5rem; }
-   The component subtracts it from the screen height (the fallback is 4.5rem).
 
-   Concept: aisle signs hang from a rail. Pick one and its sections and highlights appear.
+   IMAGES
+   Each department has an `images` list (up to 8 are shown, in 4 x 2 on desktop).
+   Put the files in /public/departments/ and use the same names below.
+   If a file is missing, a plain placeholder tile is shown instead of a broken image. */
 
-   EDIT THE CONTENT BELOW to match what your store really stocks. The highlight lines
-  //  are sample wording, so keep only what is true for you. Add or remove departments freely,
-   the tab row adjusts to however many there are.
-
-   Photos are optional, one per department: add  image: "/departments/produce.webp"
-   Without a photo, a solid brand-colour panel with a big aisle number is shown. */
+const pics = (slug, n = 8) =>
+  Array.from({ length: n }, (_, i) => `/departments/${slug}-${i + 1}.webp`);
 
 export const departments = [
   {
     name: "Fruits & Vegetables",
     short: "Fruits & Veg",
     tagline: "From the everyday onion to the first mangoes of the season, all on one bright, cool aisle.",
-    sections: [
-      { title: "Everyday vegetables", items: ["Tomato", "Onion", "Potato", "Carrot", "Cauliflower", "Gourds", "Beans"] },
-      { title: "Leafy greens", items: ["Spinach", "Methi", "Sarson", "Bathua", "Lettuce", "Cabbage"] },
-      { title: "Fruits", items: ["Apple", "Banana", "Orange", "Pomegranate", "Papaya", "Seasonal mango", "Grapes"] },
-      { title: "Herbs & exotics", items: ["Coriander", "Mint", "Curry leaves", "Broccoli", "Zucchini", "Cherry tomato"] },
-    ],
     highlights: ["Fresh stock through the day", "Sorted by hand, not by hurry", "Cut and packed fruit ready to go"],
+    images: pics("fruits-veg"),
   },
   {
     name: "Dairy & Eggs",
     short: "Dairy & Eggs",
     tagline: "Everything for the breakfast table and the evening chai, kept properly chilled.",
-    sections: [
-      { title: "Milk & curd", items: ["Full cream", "Toned", "Double toned", "Dahi", "Lassi", "Buttermilk"] },
-      { title: "Paneer, butter & cheese", items: ["Fresh paneer", "Butter", "Cheese slices", "Mozzarella", "Cream", "Khoya"] },
-      { title: "Eggs", items: ["White eggs", "Brown eggs", "Tray packs", "Free range"] },
-      { title: "Plant-based", items: ["Soy milk", "Almond milk", "Oat milk", "Tofu"] },
-    ],
     highlights: ["Cold chain from shelf to cart", "Expiry dates checked daily", "Tray packs for big families"],
-  },
-  {
-    name: "Meat & Fish",
-    short: "Meat & Fish",
-    tagline: "Clean cuts, cut to your recipe, and ready to cook when you want it quick.",
-    sections: [
-      { title: "Chicken", items: ["Curry cut", "Boneless", "Breast", "Drumsticks", "Mince", "Whole bird"] },
-      { title: "Mutton", items: ["Curry cut", "Boneless", "Mince", "Chops", "Liver"] },
-      { title: "Fish & seafood", items: ["Rohu", "Katla", "Pomfret", "Prawns", "Surmai", "Fillets"] },
-      { title: "Ready to cook", items: ["Marinated chicken", "Kebabs", "Tikka cuts", "Sausages", "Cold cuts"] },
-    ],
-    highlights: ["Cut and cleaned to order", "Kept chilled at every step", "Marinated packs for busy nights"],
+    images: pics("dairy-eggs"),
   },
   {
     name: "Atta, Rice & Dal",
     short: "Atta, Rice, Dal",
     tagline: "The monthly staples, in sizes from a small pack to a full family sack.",
-    sections: [
-      { title: "Flours", items: ["Wheat atta", "Multigrain atta", "Besan", "Maida", "Sooji", "Rice flour", "Ragi"] },
-      { title: "Rice & poha", items: ["Basmati", "Sona masoori", "Brown rice", "Poha", "Sabudana", "Daliya"] },
-      { title: "Pulses", items: ["Toor", "Moong", "Chana", "Masoor", "Urad", "Rajma", "Chhole"] },
-      { title: "Oils & ghee", items: ["Mustard oil", "Sunflower oil", "Rice bran oil", "Desi ghee", "Olive oil"] },
-    ],
     highlights: ["Small packs to 25 kg sacks", "Monthly list friendly", "Clearly labelled by size and grade"],
+    images: pics("atta-rice-dal"),
   },
   {
     name: "Spices & Masalas",
     short: "Spices",
     tagline: "Whole, ground and blended, so the kitchen smells right from the first tadka.",
-    sections: [
-      { title: "Whole spices", items: ["Jeera", "Sabut dhania", "Elaichi", "Laung", "Dalchini", "Kali mirch", "Hing"] },
-      { title: "Ground spices", items: ["Haldi", "Lal mirch", "Dhania powder", "Jeera powder", "Amchur", "Kasuri methi"] },
-      { title: "Ready blends", items: ["Garam masala", "Chaat masala", "Chhole masala", "Sabzi masala", "Biryani masala"] },
-      { title: "Salt, sugar & more", items: ["Rock salt", "Iodised salt", "Sugar", "Jaggery", "Mishri", "Pickles"] },
-    ],
     highlights: ["Fresh packs, tight seals", "Trusted national and local brands", "Everything for a full tadka"],
+    images: pics("spices"),
   },
   {
     name: "Snacks & Beverages",
     short: "Snacks & Drinks",
     tagline: "Tea-time, movie night or a gift for the kids, there is an aisle for it.",
-    sections: [
-      { title: "Namkeen & chips", items: ["Bhujia", "Mixture", "Chips", "Makhana", "Popcorn", "Nachos"] },
-      { title: "Sweets & chocolates", items: ["Chocolates", "Mithai boxes", "Toffees", "Gift packs", "Dry fruit sweets"] },
-      { title: "Tea & coffee", items: ["Chai patti", "Green tea", "Instant coffee", "Filter coffee", "Herbal teas"] },
-      { title: "Cold drinks & juices", items: ["Soft drinks", "Fruit juices", "Coconut water", "Soda", "Energy drinks", "Water"] },
-    ],
     highlights: ["Festival gift packs in season", "Family-size and single-serve", "Cold drinks from the chiller"],
+    images: pics("snacks"),
   },
   {
     name: "Frozen & Ready to Eat",
     short: "Frozen",
     tagline: "Dinner in ten minutes, without giving up on taste.",
-    sections: [
-      { title: "Frozen snacks", items: ["Parathas", "Samosa", "Tikki", "Nuggets", "French fries", "Momos"] },
-      { title: "Frozen produce", items: ["Green peas", "Sweet corn", "Mixed veg", "Berries", "Paneer cubes"] },
-      { title: "Ready meals", items: ["Heat and eat curries", "Instant noodles", "Pasta", "Soups", "Poha mixes"] },
-      { title: "Ice cream & desserts", items: ["Tubs", "Cones", "Kulfi", "Family packs", "Sundae cups"] },
-    ],
     highlights: ["Deep freezers kept at the right chill", "Quick fixes for busy evenings", "Ice cream tubs for every size"],
+    images: pics("frozen"),
   },
   {
     name: "Household & Care",
     short: "Household",
     tagline: "The cleaning, bathing and baby-care shelves that keep the whole house running.",
-    sections: [
-      { title: "Cleaning", items: ["Detergent", "Dishwash", "Floor cleaner", "Toilet cleaner", "Phenyl", "Mops"] },
-      { title: "Personal care", items: ["Soap", "Shampoo", "Toothpaste", "Face wash", "Hair oil", "Deodorant"] },
-      { title: "Baby care", items: ["Diapers", "Wipes", "Baby food", "Baby soap", "Rash cream"] },
-      { title: "Kitchen & disposables", items: ["Foil", "Cling film", "Garbage bags", "Tissues", "Napkins", "Sponges"] },
-    ],
     highlights: ["Bulk packs for bigger savings", "Everything for baby in one place", "Refills and value combos"],
+    images: pics("household"),
   },
-    {
+  {
     name: "Crockery",
     short: "Crockery",
     tagline: "Plates, cups and glasses for everyday meals and for when guests arrive.",
-    sections: [
-      { title: "Dinnerware", items: ["Dinner sets", "Plates", "Bowls", "Side plates", "Soup bowls", "Serving dishes"] },
-      { title: "Cups & mugs", items: ["Tea cups", "Coffee mugs", "Cup and saucer sets", "Kulhad", "Kids mugs"] },
-      { title: "Glassware", items: ["Water glasses", "Tumblers", "Jugs", "Juice glasses", "Bottles", "Wine glasses"] },
-      { title: "Serveware", items: ["Serving bowls", "Trays", "Casseroles", "Tea sets", "Snack sets"] },
-    ],
     highlights: ["Single pieces and full sets", "Gift-ready sets for occasions", "Everyday and party ranges"],
+    images: pics("crockery"),
   },
   {
     name: "Utensils",
     short: "Utensils",
     tagline: "Cookware, storage and tools for a kitchen that works hard every day.",
-    sections: [
-      { title: "Cookware", items: ["Pressure cooker", "Kadhai", "Tawa", "Frying pan", "Saucepan", "Idli maker"] },
-      { title: "Storage & lunch", items: ["Containers", "Tiffin boxes", "Water bottles", "Lunch boxes", "Masala dabba"] },
-      { title: "Kitchen tools", items: ["Ladles", "Spatulas", "Peeler", "Grater", "Knives", "Chopping board", "Tongs"] },
-      { title: "Steel & copper", items: ["Steel plates", "Thali sets", "Katori", "Steel glasses", "Copper bottles"] },
-    ],
     highlights: ["Steel, non-stick and cast iron", "Everyday tools in all sizes", "Useful gifts for new homes"],
+    images: pics("utensils"),
   },
   {
     name: "Stationery",
     short: "Stationery",
     tagline: "School, college and office essentials, from the first pencil to the last file.",
-    sections: [
-      { title: "Writing", items: ["Pens", "Pencils", "Markers", "Highlighters", "Erasers", "Sharpeners"] },
-      { title: "Paper & notebooks", items: ["Notebooks", "Registers", "Diaries", "Sticky notes", "Chart paper", "A4 paper"] },
-      { title: "Office & files", items: ["Files", "Folders", "Stapler", "Tape", "Glue", "Scissors", "Clips"] },
-      { title: "Art & craft", items: ["Colours", "Crayons", "Sketch pens", "Paints", "Brushes", "Clay"] },
-    ],
     highlights: ["Back-to-school lists made easy", "Single items or full packs", "Art supplies for every age"],
+    images: pics("stationery"),
   },
   {
     name: "Games & Toys",
     short: "Games & Toys",
     tagline: "Indoor games, puzzles and toys for the kids, the family and the long holidays.",
-    sections: [
-      { title: "Board games", items: ["Ludo", "Carrom", "Chess", "Snakes and ladders", "Business games", "Playing cards"] },
-      { title: "Puzzles & learning", items: ["Jigsaws", "Building blocks", "Flash cards", "Rubik's cube", "Alphabet sets"] },
-      { title: "Toys", items: ["Cars", "Dolls", "Soft toys", "Action figures", "Kitchen sets"] },
-      { title: "Outdoor & sports", items: ["Cricket set", "Football", "Badminton set", "Skipping rope", "Frisbee"] },
-    ],
     highlights: ["Gifts for every age", "Games the whole family can play", "Festival and birthday picks"],
+    images: pics("games-toys"),
   },
 ];
 
 /* Panel colours, chosen so white text stays readable */
 const fills = ["#404898", "#CF3520", "#2E357F", "#1B2152"];
 
-/* How many item chips each section shows before "+ more". Keeps every card inside the screen. */
-const MAX_CHIPS = 6;
+/* How many images each aisle shows (4 x 2 on desktop) */
+const MAX_IMAGES = 8;
 
 const numberWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+
+/* One image tile. Falls back to a plain placeholder if the file is missing. */
+function Tile({ src, alt }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="relative aspect-square min-h-0 overflow-hidden rounded-2xl bg-[#EEF0FA] ring-1 ring-[#1B2152]/10 lg:aspect-auto">
+      {src && !failed ? (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(min-width: 1024px) 18vw, (min-width: 640px) 22vw, 46vw"
+          className="object-cover motion-safe:transition-transform motion-safe:duration-500 hover:scale-105"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-8 w-8 fill-none stroke-[#404898]/35 stroke-[1.6]">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="9" cy="10" r="1.8" />
+            <path d="M4 18l5-5 4 4 3-3 4 4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Panel({ d, i }) {
   const num = String(i + 1).padStart(2, "0");
   const fill = fills[i % fills.length];
+  const images = (d.images || []).slice(0, MAX_IMAGES);
+  const tiles = Array.from({ length: MAX_IMAGES }, (_, k) => images[k] || null);
 
   return (
     <div className="mt-6 grid gap-4 motion-safe:animate-[aisleIn_.45s_ease] lg:mt-7 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-5">
@@ -225,35 +184,11 @@ function Panel({ d, i }) {
         </ul>
       </div>
 
-      {/* ------------ the four sections, always a tidy 2 x 2 ------------ */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8 lg:min-h-0 lg:grid-rows-2">
-        {d.sections.map((s) => {
-          const shown = s.items.slice(0, MAX_CHIPS);
-          const more = s.items.length - shown.length;
-          return (
-            <section
-              key={s.title}
-              className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#1B2152]/10 bg-white p-4 sm:p-5"
-            >
-              <h4 className="flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.02em] text-[#1B2152] sm:text-xl">
-                <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-[#F05038]" aria-hidden="true" />
-                {s.title}
-              </h4>
-              <ul className="mt-3 flex flex-wrap content-start gap-1.5">
-                {shown.map((it) => (
-                  <li key={it} className="rounded-full bg-[#EEF0FA] px-3 py-1 text-[0.95rem] leading-snug text-[#1B2152]">
-                    {it}
-                  </li>
-                ))}
-                {more > 0 && (
-                  <li className="rounded-full border border-[#1B2152]/20 px-3 py-1 text-[0.95rem] font-semibold leading-snug text-[#404898]">
-                    + {more} more
-                  </li>
-                )}
-              </ul>
-            </section>
-          );
-        })}
+      {/* ------------ images only: 2 columns on phones, 4 x 2 on larger screens ------------ */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-8 lg:min-h-0 lg:grid-rows-2">
+        {tiles.map((src, k) => (
+          <Tile key={k} src={src} alt={`${d.name} ${k + 1}`} />
+        ))}
       </div>
     </div>
   );
@@ -275,6 +210,7 @@ export default function DepartmentsAisles({ heading = true }) {
     e.preventDefault();
     setActive(next);
     refs.current[next]?.focus();
+    refs.current[next]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   }
 
   return (
@@ -292,57 +228,57 @@ export default function DepartmentsAisles({ heading = true }) {
           </Reveal>
         )}
 
-        {/* ------------ hanging aisle signs ------------ */}
-     {/* ------------ aisle signs ------------ */}
-<div className="-mx-4 shrink-0 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0">
-  <div
-    role="tablist"
-    aria-label="Store departments"
-    className="relative flex min-w-max gap-2 pt-5 lg:grid lg:min-w-0 lg:grid-cols-6 lg:gap-2.5 lg:pt-0"
-  >
-    {/* the rail the signs hang from (phones only) */}
-    <div className="absolute inset-x-0 top-0 h-1.5 rounded-full bg-[#1B2152] lg:hidden" aria-hidden="true" />
-
-    {departments.map((d, i) => {
-      const isActive = i === active;
-      return (
-        <button
-          key={d.name}
-          ref={(el) => (refs.current[i] = el)}
-          type="button"
-          role="tab"
-          id={`aisle-tab-${i}`}
-          aria-selected={isActive}
-          aria-controls="aisle-panel"
-          tabIndex={isActive ? 0 : -1}
-          onClick={() => setActive(i)}
-          onKeyDown={(e) => onKeyDown(e, i)}
-          className="group relative w-32 shrink-0 text-left focus-visible:outline-none lg:w-auto"
-        >
-          {/* the two strings (phones only) */}
-          <span className="absolute -top-5 left-4 h-5 w-0.5 bg-[#1B2152]/50 lg:hidden" aria-hidden="true" />
-          <span className="absolute -top-5 right-4 h-5 w-0.5 bg-[#1B2152]/50 lg:hidden" aria-hidden="true" />
-
-          <span
-            className={`relative flex h-full min-h-[4.25rem] flex-col justify-between rounded-xl border-2 px-3 py-2.5 motion-safe:transition-all motion-safe:duration-300 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-[#1B2152] lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-2.5 lg:py-2 ${
-              isActive
-                ? "translate-y-0.5 border-[#1B2152] bg-[#1B2152] text-white shadow-lg"
-                : "border-[#1B2152]/15 bg-white text-[#1B2152] group-hover:-translate-y-0.5 group-hover:border-[#1B2152]/40"
-            }`}
+        {/* ------------ aisle signs ------------ */}
+        <div className="-mx-4 shrink-0 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0">
+          <div
+            role="tablist"
+            aria-label="Store departments"
+            className="relative flex min-w-max gap-2 pt-5 lg:grid lg:min-w-0 lg:grid-cols-6 lg:gap-2.5 lg:pt-0"
           >
-            <span className={`text-sm font-bold ${isActive ? "text-[#F5826F]" : "text-[#CF3520]"}`}>
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="mt-1 min-w-0 font-display text-base font-bold leading-tight tracking-[-0.02em] lg:mt-0 lg:text-[0.95rem]">
-              {d.short}
-            </span>
-            {isActive && <span className="absolute inset-x-3 bottom-0 h-1 rounded-t-full bg-[#F05038]" aria-hidden="true" />}
-          </span>
-        </button>
-      );
-    })}
-  </div>
-</div>
+            {/* the rail the signs hang from (phones only) */}
+            <div className="absolute inset-x-0 top-0 h-1.5 rounded-full bg-[#1B2152] lg:hidden" aria-hidden="true" />
+
+            {departments.map((d, i) => {
+              const isActive = i === active;
+              return (
+                <button
+                  key={d.name}
+                  ref={(el) => (refs.current[i] = el)}
+                  type="button"
+                  role="tab"
+                  id={`aisle-tab-${i}`}
+                  aria-selected={isActive}
+                  aria-controls="aisle-panel"
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActive(i)}
+                  onKeyDown={(e) => onKeyDown(e, i)}
+                  className="group relative w-32 shrink-0 text-left focus-visible:outline-none lg:w-auto"
+                >
+                  {/* the two strings (phones only) */}
+                  <span className="absolute -top-5 left-4 h-5 w-0.5 bg-[#1B2152]/50 lg:hidden" aria-hidden="true" />
+                  <span className="absolute -top-5 right-4 h-5 w-0.5 bg-[#1B2152]/50 lg:hidden" aria-hidden="true" />
+
+                  <span
+                    className={`relative flex h-full min-h-[4.25rem] flex-col justify-between rounded-xl border-2 px-3 py-2.5 motion-safe:transition-all motion-safe:duration-300 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-[#1B2152] lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-2.5 lg:py-2 ${
+                      isActive
+                        ? "translate-y-0.5 border-[#1B2152] bg-[#1B2152] text-white shadow-lg"
+                        : "border-[#1B2152]/15 bg-white text-[#1B2152] group-hover:-translate-y-0.5 group-hover:border-[#1B2152]/40"
+                    }`}
+                  >
+                    <span className={`text-sm font-bold ${isActive ? "text-[#F5826F]" : "text-[#CF3520]"}`}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="mt-1 min-w-0 font-display text-base font-bold leading-tight tracking-[-0.02em] lg:mt-0 lg:text-[0.95rem]">
+                      {d.short}
+                    </span>
+                    {isActive && <span className="absolute inset-x-3 bottom-0 h-1 rounded-t-full bg-[#F05038]" aria-hidden="true" />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* ------------ aisle panel (fills the rest of the screen) ------------ */}
         <div
           id="aisle-panel"

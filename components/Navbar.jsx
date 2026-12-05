@@ -115,13 +115,16 @@ export default function Navbar() {
           }`}
         >
           <nav aria-label="Main" className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
-            <Link
-              href="/"
-              aria-label={`${site.name} home`}
-              className="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63B2E]"
-            >
-              <Image src="/logo.png" alt={site.name} width={816} height={227} priority className="h-11 w-auto" />
-            </Link>
+           <Link
+  href="/"
+  aria-label={`${site.name} home`}
+  className="flex shrink-0 items-center gap-2.5 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63B2E]"
+>
+  <Image src="/logo.png" alt="" width={816} height={227} priority className="h-11 w-auto" />
+  <span className="hidden font-display text-xl font-extrabold leading-none tracking-[-0.03em] text-brand-navy min-[400px]:block sm:text-2xl">
+    Value <span className="text-[#F05038]">Mart</span>
+  </span>
+</Link>
 
             {/* Desktop links */}
             <ul className="hidden items-center gap-1 md:flex">
